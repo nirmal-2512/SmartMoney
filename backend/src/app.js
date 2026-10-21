@@ -62,6 +62,16 @@ app.use('/anomalies', anomaliesRoutes);
 app.use('/loans', loanRoutes);
 app.use('/auth', otpRoutes);
 
+// Health check — keeps the endpoint publicly accessible
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    status: "ok",
+    service: "SmartMoney Backend is On",
+    timestamp: new Date().toISOString(),
+  });
+});
+
+
 // 404 handler
 app.use((req, res) => {
   res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Route not found' } });
